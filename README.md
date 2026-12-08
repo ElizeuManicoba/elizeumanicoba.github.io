@@ -1,32 +1,68 @@
 # Site pessoal de Elizeu Maniçoba
 
-Site acadêmico-profissional construído com o template **Academic CV** do [HugoBlox Kit](https://github.com/HugoBlox/kit), Hugo Extended e Tailwind CSS.
+Site acadêmico-profissional publicado em [elizeumanicoba.com.br](https://elizeumanicoba.com.br/), construído com HugoBlox Kit, Hugo Extended, Tailwind CSS e Pagefind.
+
+## Arquitetura e publicação
+
+```text
+main (código-fonte) → GitHub Actions → Hugo + Pagefind → master (artefato) → GitHub Pages
+                                                        ↘ CNAME: elizeumanicoba.com.br
+```
+
+- `main` é a branch de referência para código, conteúdo e documentação. Desenvolva em branches de trabalho.
+- [O workflow de deploy](.github/workflows/deploy.yml) compila após um push em `main` e grava o resultado em `master` com um commit que preserva o histórico.
+- `master` contém apenas o artefato distribuído pelo GitHub Pages. Faça correções no código-fonte.
+- O domínio próprio é mantido pelo campo `cname` do workflow de deploy. Não altere DNS ou `CNAME` sem uma tarefa explícita e validação externa.
+- `static/mylife/index.html` preserva o redirecionamento público de `/mylife/` para `mylife.elizeumanicoba.com.br` em cada novo deploy.
 
 ## Desenvolvimento local
 
-Requisitos: Hugo Extended `0.162.0`, Node.js `22` e pnpm `10.14.0`.
+Requisitos reproduzidos pelo CI:
+
+- Hugo Extended `0.162.0`
+- Node.js `22`
+- pnpm `10.14.0`
+- Go `1.26.x` para os módulos Hugo
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-O site local ficará disponível no endereço exibido pelo Hugo, normalmente `http://localhost:1313/`.
+O endereço local normalmente é `http://localhost:1313/`.
+
+Para reproduzir a compilação de produção:
+
+```bash
+pnpm run build
+```
 
 ## Onde editar
 
 - Bio e formação: `data/authors/me.yaml`
 - Home: `content/_index.md`
-- Ensino e pesquisa: `content/ensino/`
+- Ensino e materiais: `content/ensino/` e `static/materiais/`
 - Atuação profissional: `content/atuacao/_index.md`
 - Blog: `content/blog/`
-- PDFs de aula: `static/materiais/`
 - Menu: `config/_default/menus.yaml`
-- Identidade visual e rodapé: `config/_default/params.yaml`
-- Ajustes visuais adicionais: `assets/css/hbx/blocks/elizeu/style.css`
+- SEO, identidade visual e rodapé: `config/_default/params.yaml`
+- Ajustes visuais: `assets/css/hbx/blocks/elizeu/style.css`
+- Redirecionamentos estáticos: `static/`
 
-## Publicação
+## Fluxo recomendado
 
-A branch `main` contém o código-fonte. A GitHub Action em `.github/workflows/deploy.yml` compila o Hugo a cada push e publica o conteúdo de `public/` na branch `master`, já usada pelo GitHub Pages deste repositório.
+1. Crie uma branch a partir de `main`.
+2. Faça mudanças pequenas e preserve URLs existentes.
+3. Execute `pnpm run build`.
+4. Abra uma pull request; o workflow `Validate source` deve passar.
+5. Revise o diff e só então faça merge em `main`.
+6. Confirme o commit gerado em `master` e o deploy do Pages. Verifique as URLs públicas. Um push feito com o `GITHUB_TOKEN` do workflow pode exigir um acionamento separado do Pages. Veja a [documentação do GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-Não há domínio customizado configurado.
+## Documentação do projeto
+
+- [Auditoria técnica](AUDIT.md)
+- [Perfil](PROFILE.md) e [sistema visual](DESIGN_SYSTEM.md)
+- [Roadmap](ROADMAP.md) e [histórico de alterações](CHANGELOG.md)
+- Instruções para [agentes de desenvolvimento](AGENTS.md) e [Claude](CLAUDE.md)
+
+Nunca registre credenciais, tokens, dados de clientes ou informações financeiras privadas neste repositório público.

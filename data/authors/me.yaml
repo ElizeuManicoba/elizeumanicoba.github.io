@@ -32,12 +32,6 @@ links:
   - icon: at-symbol
     url: mailto:elizeumanicoba@outlook.com.br
     label: E-mail
-  - icon: brands/linkedin
-    url: 'PENDENTE-LINK-LINKEDIN'
-    label: LinkedIn
-  - icon: document-text
-    url: 'PENDENTE-ARQUIVO-CV'
-    label: CV
   - icon: book-open
     url: /publicacoes/
     label: Publicações
