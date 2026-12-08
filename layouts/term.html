@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Trilha"><a href="{{ .Parent.RelPermalink }}">{{ if eq .Data.Plural "tags" }}Etiquetas{{ else }}Categorias{{ end }}</a><span>/</span></nav>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "texto" "textos" }}</p>
+</div></header>
+<section class="section"><div class="wrap">
+  <ul class="post-list">{{ range (.Paginate .Pages.ByDate.Reverse).Pages }}{{ if eq .Section "blog" }}{{ partial "post-item.html" . }}{{ else }}
+    <li class="post-item"><span class="post-item__date">{{ .Section | title }}</span><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.summary | plainify }}</p></div><div></div></li>{{ end }}{{ end }}</ul>
+</div></section>
+{{ end }}

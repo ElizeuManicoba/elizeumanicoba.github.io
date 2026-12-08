@@ -5,17 +5,12 @@ main:
   - name: Atuação
     url: /atuacao/
     weight: 20
+  - name: Laboratório
+    url: /laboratorio/
+    weight: 30
   - name: Blog
     url: /blog/
-    weight: 30
-
-footer:
-  - name: Ensino
-    url: /ensino/
-    weight: 10
-  - name: Atuação
-    url: /atuacao/
-    weight: 20
-  - name: Blog
-    url: /blog/
-    weight: 30
+    weight: 40
+  - name: Publicações
+    url: /publicacoes/
+    weight: 50

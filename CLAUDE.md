@@ -6,7 +6,7 @@ Você é o parceiro técnico responsável pelo desenvolvimento, manutenção, do
 
 - Proprietário: Elizeu Maniçoba.
 - Repositório: `ElizeuManicoba/elizeumanicoba.github.io`.
-- Arquitetura: HugoBlox/Hugo, Tailwind CSS e Pagefind.
+- Arquitetura: Hugo com tema próprio (sem HugoBlox/Tailwind) e Pagefind.
 - Publicação: `main` é compilada pelo GitHub Actions; o resultado é publicado em `master` pelo GitHub Pages.
 - O GitHub é a fonte permanente de conhecimento. Não dependa do histórico de conversas.
 

@@ -1,7 +1,6 @@
 ---
 title: 'Correlação −1: o que ela realmente significa na diversificação'
 date: 2026-10-13
-type: blog
 summary: 'Dois ativos com correlação −1 não precisam ter retornos de sinais opostos e nem sempre zeram o risco da carteira. Entenda o que a diversificação de fato aproveita.'
 authors: [me]
 tags: [Ensino, Investimentos, Diversificação]
@@ -170,6 +169,10 @@ A Figura 3 mostra a volatilidade da carteira conforme a fatia em ações, para t
 {{< figure src="grafico-volatilidade.png" alt="Gráfico de linhas com a volatilidade da carteira em função da parcela em ações, para três correlações. Com correlação +1, a volatilidade sobe em linha reta de 8,5% a 20,2%. Com +0,19, a curva desce um pouco abaixo de 8,5% perto de 10% em ações e depois sobe. Com −1, forma um V que toca zero em cerca de 29,6% em ações." caption="Fonte: curvas calculadas com a fórmula da variância de dois ativos, a partir dos dados de Gibson (2008), p. 135. Ponto marcado: valor publicado por Gibson (2008), p. 136." >}}
 
 Com +0,19, a curva fica abaixo da reta e o ponto mais baixo não é 100% em títulos. Segundo Gibson (2008, p. 136), a carteira de menor volatilidade tem 90,2% em títulos e 9,8% em ações. Sua volatilidade é de 8,3%, contra 8,5% só em títulos, e o retorno esperado é de 6,8%, mais de meio ponto acima.
+
+**Explore você mesmo.** Mova a correlação, as volatilidades e os retornos. Os valores iniciais são os dados de Gibson (2008, p. 135).
+
+{{< lab id="diversificacao" >}}
 
 Há outro uso do mesmo efeito: manter a volatilidade dos títulos e ganhar retorno. Com 19,2% em ações, a volatilidade continua em 8,5% e o retorno esperado sobe para 7,4%, 1,2 ponto acima do retorno dos títulos (Gibson, 2008, p. 136).
 

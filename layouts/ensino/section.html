@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div data-pagefind-body>
+{{ partial "page-head.html" . }}
+{{- $parts := split (string .Content) "<!--pesquisa-->" }}
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Disciplinas</h2><span class="count">{{ len .RegularPages }} cursos</span></div>
+    <div>
+      <div class="prose" style="margin-bottom:2.5rem">{{ index $parts 0 | safeHTML }}</div>
+      <ol class="courses">
+        {{- range .RegularPages.ByTitle }}
+        <li class="course">
+          <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.summary }}</p></div>
+          <span class="course__go" aria-hidden="true">Ementa →</span>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{- if gt (len $parts) 1 }}
+<section class="section" id="pesquisa">
+  <div class="wrap split">
+    <div class="split__label"><h2>Pesquisa</h2></div>
+    <div class="prose">{{ index $parts 1 | safeHTML }}</div>
+  </div>
+</section>
+{{- end }}
+</div>
+{{ end }}

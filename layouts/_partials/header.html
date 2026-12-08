@@ -1,0 +1,21 @@
+{{- $cur := . -}}
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Elizeu Maniçoba — página inicial">
+      {{- partial "logo.html" . -}}
+      <span class="brand__name">Elizeu Maniçoba<small>Economia · Ensino · Finanças</small></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Principal">
+      {{- range site.Menus.main }}
+        {{- $active := or (eq $cur.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $cur.RelPermalink .URL)) }}
+        <a href="{{ .URL }}"{{ if eq $cur.RelPermalink .URL }} aria-current="page"{{ else if $active }} class="is-active"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <div class="tools">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="Buscar no site">{{ partial "icon.html" "search" }}<kbd>⌘K</kbd></button>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">{{ partial "icon.html" "menu" }}</button>
+    </div>
+  </div>
+</header>

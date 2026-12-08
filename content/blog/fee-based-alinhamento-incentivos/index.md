@@ -1,7 +1,6 @@
 ---
 title: 'Fee-based e alinhamento de incentivos'
 date: 2026-09-17
-type: blog
 summary: 'A forma de remuneração não resolve todos os conflitos, mas muda quais comportamentos o modelo recompensa.'
 authors: [me]
 tags: [Atuação, Incentivos]

@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{- $posts := .RegularPages.ByDate.Reverse }}
+<section class="section">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filtrar por área" data-filter>
+      <button class="chip" type="button" aria-pressed="true" data-cat="*">Todos<span class="num">{{ len $posts }}</span></button>
+      {{- range site.Taxonomies.categories.ByCount }}
+        {{- $n := len (where $posts "Params.categories" "intersect" (slice .Page.Title)) }}
+        {{- if $n }}<button class="chip" type="button" aria-pressed="false" data-cat="{{ .Page.Title | urlize }}">{{ .Page.Title }}<span class="num">{{ $n }}</span></button>{{ end }}
+      {{- end }}
+    </div>
+    {{- range $posts.GroupByDate "2006" }}
+    <div class="year-group" data-year>
+      <div class="year-group__year">{{ .Key }}</div>
+      <ul class="post-list">{{ range .Pages }}{{ partial "post-item.html" . }}{{ end }}</ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

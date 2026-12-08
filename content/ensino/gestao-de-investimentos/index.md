@@ -1,6 +1,5 @@
 ---
 title: Gestão de Investimentos
-type: teaching
 summary: 'Diversificação, risco e retorno na construção e avaliação de carteiras.'
 authors: [me]
 tags: [Ensino, Gestão de Investimentos]

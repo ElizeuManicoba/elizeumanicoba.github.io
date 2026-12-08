@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div data-pagefind-body>
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>{{ .Title }}</h2></div>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</section>
+{{- with .RegularPages }}
+<section class="section">
+  <div class="wrap"><ul class="post-list">{{ range .ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}</ul></div>
+</section>
+{{- end }}
+</div>
+{{ end }}

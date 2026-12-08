@@ -1,0 +1,9 @@
+{{- $cat := index (.Params.categories | default (slice "Geral")) 0 -}}
+<li class="post-item" data-cat="{{ $cat | urlize }}">
+  <time class="post-item__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Params.summary | default .Summary | plainify }}</p>
+  </div>
+  <div class="post-item__meta"><span class="tag">{{ $cat }}</span><br>{{ partial "reading-time.html" . }}</div>
+</li>

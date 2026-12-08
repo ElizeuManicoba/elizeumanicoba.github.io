@@ -1,7 +1,6 @@
 ---
 title: 'Rigor, dúvida e decisão'
 date: 2026-09-16
-type: blog
 summary: 'Questionar não é paralisar: é tornar premissas, limites e evidências visíveis antes de agir.'
 authors: [me]
 tags: [Geral, Método]

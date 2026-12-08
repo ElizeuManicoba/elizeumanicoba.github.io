@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article>
+  <header class="article-head"><div class="wrap"><div class="article-head__inner">
+    <nav class="crumbs" aria-label="Trilha"><a href="/ensino/">Ensino</a><span aria-hidden="true">/</span><span>Disciplina</span></nav>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div></div></header>
+  <div class="wrap article-layout"><div class="prose" data-pagefind-body>{{ .Content }}</div></div>
+  <footer class="article-foot"><div class="wrap">
+    <nav class="article-foot__grid pager" aria-label="Outras disciplinas">
+      {{- $pages := .CurrentSection.RegularPages.ByTitle }}
+      {{- with $pages.Prev . }}<a href="{{ .RelPermalink }}"><span class="label">← Disciplina</span><strong>{{ .Title }}</strong></a>{{ else }}<a href="/ensino/"><span class="label">← Ensino</span><strong>Todas as disciplinas</strong></a>{{ end }}
+      {{- with $pages.Next . }}<a class="pager--next" href="{{ .RelPermalink }}"><span class="label">Disciplina →</span><strong>{{ .Title }}</strong></a>{{ else }}<a class="pager--next" href="/ensino/"><span class="label">Ensino →</span><strong>Todas as disciplinas</strong></a>{{ end }}
+    </nav>
+  </div></footer>
+</article>
+{{ end }}

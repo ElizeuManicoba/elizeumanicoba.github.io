@@ -1,6 +1,5 @@
 ---
 title: Economia
-type: teaching
 summary: 'Escassez, incentivos e funcionamento de mercados aplicados a decisões reais.'
 authors: [me]
 tags: [Ensino, Economia]

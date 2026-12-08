@@ -1,0 +1,28 @@
+{{- $me := hugo.Data.authors.me -}}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <h2>Elizeu Maniçoba</h2>
+        <p>{{ $me.role }}</p>
+        <p>{{ (index $me.affiliations 0).name }} · Natal, RN</p>
+        <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      </div>
+      <nav aria-label="Rodapé">
+        <ul>
+          {{- range first 3 site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+        </ul>
+      </nav>
+      <div>
+        <ul>
+          {{- range after 3 site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+          <li><a href="/index.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <span>© {{ now.Year }} Elizeu Maniçoba. Todos os direitos reservados.</span>
+      <span>Conteúdo educacional; não constitui recomendação de investimento.</span>
+    </div>
+  </div>
+</footer>
