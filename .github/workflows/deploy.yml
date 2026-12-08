@@ -60,7 +60,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           publish_branch: master
-          force_orphan: true
           enable_jekyll: false
           cname: elizeumanicoba.com.br
           commit_message: 'deploy: ${{ github.sha }}'
