@@ -1,0 +1,24 @@
+{{- $id := .Get "id" -}}
+{{- $meta := dict
+  "diversificacao" (dict "k" "Finanças · carteira de dois ativos" "t" "Quanto risco a diversificação remove?" "d" "Mova a correlação e veja a curva de volatilidade da carteira se curvar. O ponto marca a carteira de menor risco." "post" "/blog/correlacao-menos-um/" "postt" "Correlação −1: o que ela realmente significa na diversificação")
+  "arrasto" (dict "k" "Finanças · capitalização" "t" "Retorno médio × retorno composto" "d" "Dois ativos com o mesmo retorno médio anual. Um não oscila; o outro alterna altas e quedas. Aumente a oscilação e compare quanto cada R$ 1 vira." "post" "/blog/correlacao-menos-um/" "postt" "Correlação −1 (seção sobre o exemplo de Gibson)")
+  "tcl" (dict "k" "Estatística · inferência" "t" "Médias de amostras convergem para a normal" "d" "Cada clique sorteia novas amostras. O histograma mostra as médias; a curva é a normal prevista pelo teorema." "post" "/ensino/estatistica/" "postt" "Disciplina de Estatística")
+  "media" (dict "k" "Estatística · descrição de dados" "t" "Mesma média, outra realidade" "d" "Notas de duas turmas de 30 alunos com média 7,0. Ajuste a dispersão da Turma B." "post" "/blog/media-nao-basta/" "postt" "Por que a média não basta para entender os dados")
+-}}
+{{- $m := index $meta $id -}}
+<section class="lab" data-pagefind-ignore="all" data-lab="{{ $id }}" aria-labelledby="lab-{{ $id }}-t">
+  <div class="lab__head">
+    <span class="kicker">{{ $m.k }}</span>
+    <h3 id="lab-{{ $id }}-t">{{ $m.t }}</h3>
+    <p>{{ $m.d }}</p>
+  </div>
+  <div class="lab__body">
+    <div class="lab__controls" data-controls></div>
+    <div class="lab__plot" data-plot><noscript><p>Esta visualização interativa precisa de JavaScript.</p></noscript></div>
+  </div>
+  <dl class="lab__readout" data-readout aria-live="polite"></dl>
+  <details data-table-wrap><summary>Ver dados em tabela</summary><div class="tabela-rolavel" data-table></div></details>
+  {{- if ne $.Page.RelPermalink $m.post }}
+  <p class="lab__note">Para aprofundar: <a href="{{ $m.post }}">{{ $m.postt }}</a>.</p>
+  {{- end }}
+</section>

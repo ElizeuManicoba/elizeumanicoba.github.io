@@ -1,0 +1,50 @@
+{{ define "bodyclass" }}is-article{{ end }}
+{{ define "main" }}
+{{- $me := hugo.Data.authors.me -}}
+{{- $cat := index (.Params.categories | default (slice "Geral")) 0 -}}
+<article>
+  <header class="article-head">
+    <div class="wrap"><div class="article-head__inner">
+      <nav class="crumbs" aria-label="Trilha"><a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href="{{ (site.GetPage (printf "/categories/%s" ($cat | urlize))).RelPermalink }}">{{ $cat }}</a></nav>
+      <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+      {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+      <div class="byline">
+        {{- if .Params.authors }}
+        <span class="who">{{ with resources.Get "media/authors/me.png" }}{{ with .Fill "64x64 Top webp" }}<img src="{{ .RelPermalink }}" alt="" width="32" height="32">{{ end }}{{ end }}<span>Por <strong>{{ $me.name.display }}</strong></span></span>
+        {{- else if in .Params.tags "Tradução" }}
+        <span>Tradução livre</span>
+        {{- end }}
+        {{- if ne .Params.show_date false }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-long.html" .Date }}</time>{{ end }}
+        <span>{{ partial "reading-time.html" . }}</span>
+      </div>
+    </div></div>
+  </header>
+
+  {{- with .Resources.GetMatch "featured.*" }}{{ if eq $.Params.image.preview_only false }}
+  <div class="wrap"><figure class="featured">
+    {{- $s := .Resize "1600x webp q80" }}{{ $m := .Resize "900x webp q80" }}
+    <img src="{{ $s.RelPermalink }}" srcset="{{ $m.RelPermalink }} 900w, {{ $s.RelPermalink }} 1600w" sizes="(max-width: 1180px) 100vw, 1180px" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $.Params.image.alt_text }}">
+  </figure></div>
+  {{- end }}{{ end }}
+
+  <div class="wrap article-layout">
+    <div class="prose" data-pagefind-body>{{ .Content }}</div>
+    {{- if and (gt .WordCount 900) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
+    <aside class="toc" aria-label="Nesta página"><span class="label">Nesta página</span>{{ .TableOfContents }}</aside>
+    {{- end }}
+  </div>
+
+  <footer class="article-foot">
+    <div class="wrap">
+      {{- with .Params.tags }}
+      <div class="tags-line">{{ range . }}<a href="{{ (site.GetPage (printf "/tags/%s" (. | urlize))).RelPermalink }}">#{{ . }}</a>{{ end }}</div>
+      {{- end }}
+      <nav class="article-foot__grid pager" aria-label="Outros textos">
+        {{- with .NextInSection }}<a class="pager--prev" href="{{ .RelPermalink }}"><span class="label">← Mais recente</span><strong>{{ .Title }}</strong></a>{{ else }}<a href="/blog/"><span class="label">← Blog</span><strong>Todos os textos</strong></a>{{ end }}
+        {{- with .PrevInSection }}<a class="pager--next" href="{{ .RelPermalink }}"><span class="label">Anterior →</span><strong>{{ .Title }}</strong></a>{{ else }}<a class="pager--next" href="/blog/"><span class="label">Blog →</span><strong>Todos os textos</strong></a>{{ end }}
+      </nav>
+    </div>
+  </footer>
+</article>
+{{ end }}
+{{ define "scripts" }}{{ partial "lab-scripts.html" . }}{{ end }}

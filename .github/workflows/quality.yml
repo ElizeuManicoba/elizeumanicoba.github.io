@@ -29,12 +29,6 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
-      - name: Setup Go for Hugo Modules
-        uses: actions/setup-go@v6
-        with:
-          go-version: '1.26.x'
-          cache: true
-
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
 
@@ -59,7 +53,7 @@ jobs:
       - name: Verify public routes and assets
         run: |
           for file in index.html atuacao/index.html ensino/index.html blog/index.html \
-            publicacoes/index.html 404.html robots.txt sitemap.xml index.xml \
+            publicacoes/index.html laboratorio/index.html 404.html robots.txt sitemap.xml index.xml \
             pagefind/pagefind.js; do
             test -s "public/$file" || { echo "Arquivo ausente: $file"; exit 1; }
           done

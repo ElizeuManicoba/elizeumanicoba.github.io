@@ -1,6 +1,5 @@
 ---
 title: Introdução à Ciência Atuarial
-type: teaching
 summary: 'Risco, probabilidade e os fundamentos usados para precificar incerteza.'
 authors: [me]
 tags: [Ensino, Ciência Atuarial]

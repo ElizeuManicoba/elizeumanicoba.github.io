@@ -1,0 +1,2 @@
+{{- $months := slice "jan" "fev" "mar" "abr" "mai" "jun" "jul" "ago" "set" "out" "nov" "dez" -}}
+{{- printf "%02d %s %d" .Day (index $months (sub (int .Month) 1)) .Year -}}

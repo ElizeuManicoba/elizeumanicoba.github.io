@@ -1,6 +1,6 @@
 # Site pessoal de Elizeu Maniçoba
 
-Site acadêmico-profissional publicado em [elizeumanicoba.com.br](https://elizeumanicoba.com.br/), construído com HugoBlox Kit, Hugo Extended, Tailwind CSS e Pagefind.
+Site acadêmico-profissional publicado em [elizeumanicoba.com.br](https://elizeumanicoba.com.br/), construído com Hugo Extended, um tema próprio (HTML, CSS e JavaScript sem frameworks) e Pagefind para a busca.
 
 ## Arquitetura e publicação
 
@@ -21,8 +21,9 @@ Requisitos reproduzidos pelo CI:
 
 - Hugo Extended `0.162.0`
 - Node.js `22`
-- pnpm `10.14.0`
-- Go `1.26.x` para os módulos Hugo
+- pnpm `10.14.0` (apenas para o Pagefind)
+
+O tema não usa módulos Hugo, Go, Tailwind nem CDNs externas. Fontes (Source Serif 4, Inter, JetBrains Mono) e o CSS do KaTeX ficam em `static/` com suas licenças.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -39,14 +40,17 @@ pnpm run build
 
 ## Onde editar
 
-- Bio e formação: `data/authors/me.yaml`
-- Home: `content/_index.md`
+- Bio, formação, interesses e afiliação: `data/authors/me.yaml` (alimenta a home, o rodapé e os metadados)
+- Home: `layouts/home.html` (estrutura) e `content/_index.md`
 - Ensino e materiais: `content/ensino/` e `static/materiais/`
-- Atuação profissional: `content/atuacao/_index.md`
+- Atuação profissional: `content/atuacao/_index.md` (os princípios ficam no front matter)
+- Laboratório: `content/laboratorio/_index.md`; as visualizações ficam em `assets/js/lab.js` e são inseridas com `{{</* lab id="diversificacao" */>}}` (também `arrasto`, `tcl`, `media`)
 - Blog: `content/blog/`
 - Menu: `config/_default/menus.yaml`
-- SEO, identidade visual e rodapé: `config/_default/params.yaml`
-- Ajustes visuais: `assets/css/hbx/blocks/elizeu/style.css`
+- SEO e e-mail público: `config/_default/params.yaml`
+- Templates: `layouts/` (estrutura do Hugo ≥ 0.146)
+- Estilos: `assets/css/main.css` (tokens no topo; ver `DESIGN_SYSTEM.md`)
+- Scripts: `assets/js/site.js` (tema, menu, busca, sumário), `assets/js/hero-sim.js` (figura da home)
 - Redirecionamentos estáticos: `static/`
 
 ## Fluxo recomendado

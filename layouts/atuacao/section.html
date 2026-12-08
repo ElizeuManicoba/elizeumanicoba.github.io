@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div data-pagefind-body>
+{{ partial "page-head.html" . }}
+{{- $parts := split (string .Content) "<!--reflexoes-->" }}
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Princípios</h2><span class="count">{{ len .Params.principles }} ideias</span></div>
+    <div>
+      <div class="prose" style="margin-bottom:2rem">{{ index $parts 0 | safeHTML }}</div>
+      <ol class="principles">
+        {{- range .Params.principles }}<li class="principle"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{- if gt (len $parts) 1 }}
+<section class="section" id="reflexoes">
+  <div class="wrap split">
+    <div class="split__label"><h2>Reflexões curtas</h2></div>
+    <div class="prose">{{ index $parts 1 | safeHTML }}</div>
+  </div>
+</section>
+{{- end }}
+</div>
+{{ end }}

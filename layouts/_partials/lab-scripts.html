@@ -1,0 +1,4 @@
+{{- if or (.HasShortcode "lab") (eq .Section "laboratorio") }}
+{{- $lab := resources.Get "js/lab.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+<script src="{{ $lab.RelPermalink }}" integrity="{{ $lab.Data.Integrity }}" defer></script>
+{{- end }}

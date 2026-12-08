@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article data-pagefind-body>
+  <header class="article-head"><div class="wrap"><div class="article-head__inner">
+    <span class="kicker">{{ with .Parent }}{{ .Title }}{{ end }}</span>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  </div></div></header>
+  <div class="wrap article-layout"><div class="prose">{{ .Content }}</div></div>
+</article>
+{{ end }}

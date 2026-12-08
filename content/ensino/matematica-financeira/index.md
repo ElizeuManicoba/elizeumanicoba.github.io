@@ -1,6 +1,5 @@
 ---
 title: Matemática Financeira
-type: teaching
 summary: 'Valor do dinheiro no tempo, equivalência de capitais e análise de decisões financeiras.'
 authors: [me]
 tags: [Ensino, Matemática Financeira]

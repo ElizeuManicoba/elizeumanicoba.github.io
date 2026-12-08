@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="notfound"><div class="wrap">
+  <div class="big" aria-hidden="true">404</div>
+  <h1>Esta página não foi encontrada.</h1>
+  <p class="lede" style="color:var(--ink-2);max-width:44ch">O endereço pode ter mudado ou nunca ter existido. Tente a busca ou volte para a página inicial.</p>
+  <div class="hero__links" style="margin-top:2rem">
+    <a class="btn btn--solid" href="/">Página inicial</a>
+    <button class="btn" type="button" data-search-open>{{ partial "icon.html" "search" }}Buscar</button>
+  </div>
+</div></section>
+{{ end }}

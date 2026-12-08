@@ -1,0 +1,122 @@
+{{ define "bodyclass" }}is-home{{ end }}
+{{ define "main" }}
+{{- $me := hugo.Data.authors.me -}}
+{{- $aff := index $me.affiliations 0 -}}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="stagger">
+      <p class="hero__affil"><span class="kicker">Professor Universitário</span><span class="label"><a href="{{ $aff.url }}" rel="noopener">{{ $aff.name }}</a></span></p>
+      <h1>Elizeu Maniçoba</h1>
+      <p class="hero__role">Economista<span class="sep">·</span>Mestre em Administração (Finanças)<span class="sep">·</span>Planejador Financeiro CFP®</p>
+      <p class="hero__lede">Questionar premissas, verificar dados e traduzir rigor técnico em algo <em>compreensível e útil</em>.</p>
+      <div class="hero__links">
+        <a class="btn btn--solid" href="/blog/">Ler os textos</a>
+        <a class="btn" href="/publicacoes/">{{ partial "icon.html" "book" }}Publicações</a>
+        <a class="btn" href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "mail" }}E-mail</a>
+      </div>
+    </div>
+    <figure class="hero__portrait">
+      {{- with resources.Get "media/authors/me.png" }}
+        {{- $s := .Fill "480x600 Top webp q82" }}{{ $l := .Fill "880x1100 Top webp q80" }}
+        <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 880w" sizes="(max-width: 820px) 62vw, 360px" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Retrato de Elizeu Maniçoba" fetchpriority="high">
+      {{- end }}
+      <figcaption>Natal, Rio Grande do Norte</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="signature" aria-labelledby="incerteza-titulo">
+  <div class="wrap signature__grid">
+    <div class="reveal">
+      <span class="kicker">Uma ideia em uma figura</span>
+      <h2 id="incerteza-titulo">A média não é o caso típico</h2>
+      <p>Cada linha é uma trajetória possível de R$&nbsp;100 aplicados por 30 anos, com retorno esperado de 8% e volatilidade de 18% ao ano. A faixa mostra onde caem 50% e 90% dos resultados.</p>
+      <dl class="signature__stats" aria-live="polite">
+        <div><dt>Média</dt><dd data-stat="mean">—</dd></div>
+        <div><dt>Mediana</dt><dd data-stat="median">—</dd></div>
+        <div><dt>Abaixo da média</dt><dd data-stat="below">—</dd></div>
+      </dl>
+      <p>Poucas trajetórias extremas puxam a média para cima; a maioria dos investidores termina abaixo dela. É o arrasto da volatilidade, tema de <a href="/blog/correlacao-menos-um/">Correlação −1</a> e do <a href="/laboratorio/#arrasto">Laboratório</a>.</p>
+      <button class="lab-btn" type="button" data-sim-replay>Simular de novo</button>
+    </div>
+    <div class="reveal">
+      <div class="signature__canvas"><canvas id="sim" role="img" aria-label="Simulação de Monte Carlo: centenas de trajetórias de patrimônio ao longo de 30 anos, com faixas de 50% e 90% dos resultados, a mediana e a média. À direita, o histograma dos valores finais, assimétrico à direita."></canvas></div>
+      <div class="signature__legend" aria-hidden="true">
+        <span><i class="paths"></i>Trajetórias simuladas</span>
+        <span><i class="band"></i>Faixas de 50% e 90%</span>
+        <span><i></i>Mediana</span>
+        <span><i class="mean"></i>Média</span>
+      </div>
+      <p class="label" style="margin-top:.8rem">Dados simulados · eixo limitado ao percentil 95 · ilustração educacional, não é previsão</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Perfil</h2></div>
+    <div>
+      <div class="bio reveal">{{ $me.bio | markdownify }}</div>
+      <div class="facts reveal">
+        <div>
+          <h3>Formação</h3>
+          <ul>{{ range $me.education }}<li>{{ .degree }}<span>{{ .institution }}</span></li>{{ end }}</ul>
+        </div>
+        <div>
+          <h3>Interesses</h3>
+          <ul>{{ range $me.interests }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Frentes</h2></div>
+    <div class="fronts reveal">
+      <article class="front">
+        <span class="front__n">01</span>
+        <h3>Ensino</h3>
+        <p>Definição clara, raciocínio passo a passo, verificação do resultado e aplicação em problemas reais.</p>
+        <ul>{{ range (where site.RegularPages "Section" "ensino").ByTitle }}<li>{{ .Title }}</li>{{ end }}</ul>
+        <a class="arrow-link" href="/ensino/">Disciplinas e materiais <span>→</span></a>
+      </article>
+      <article class="front">
+        <span class="front__n">02</span>
+        <h3>Pesquisa</h3>
+        <p>Explicações verificáveis e formação de longo prazo, com métodos quantitativos aplicados às decisões financeiras.</p>
+        <ul><li>Economia do desenvolvimento</li><li>Demografia econômica</li><li>Vulnerabilidade financeira e poupança</li><li>Educação financeira e comportamento</li></ul>
+        <a class="arrow-link" href="/ensino/#pesquisa">Linhas de pesquisa <span>→</span></a>
+      </article>
+      <article class="front">
+        <span class="front__n">03</span>
+        <h3>Planejamento</h3>
+        <p>Decisões a partir de patrimônio, objetivos, liquidez, capacidade de risco e horizonte — não de qual produto vender.</p>
+        <ul><li>Evidence-based investing</li><li>Evidence-based financial planning</li><li>Transparência na remuneração</li><li>Investment Policy Statement</li></ul>
+        <a class="arrow-link" href="/atuacao/">Princípios <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Textos recentes</h2><a class="arrow-link" style="margin-top:1rem" href="/blog/">Todos <span>→</span></a></div>
+    <ul class="post-list reveal">
+      {{- range first 4 (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Laboratório</h2><span class="count">Visualizações interativas</span></div>
+    <div class="reveal">{{ partial "lab-list.html" . }}</div>
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}
+{{- $sim := resources.Get "js/hero-sim.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+<script src="{{ $sim.RelPermalink }}" integrity="{{ $sim.Data.Integrity }}" defer></script>
+{{ end }}

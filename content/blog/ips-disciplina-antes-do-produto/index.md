@@ -1,7 +1,6 @@
 ---
 title: 'IPS: disciplina antes do produto'
 date: 2026-09-18
-type: blog
 summary: 'Uma política de investimentos explicita objetivos, limites e critérios antes que o mercado pressione a decisão.'
 authors: [me]
 tags: [Atuação, Planejamento Financeiro]

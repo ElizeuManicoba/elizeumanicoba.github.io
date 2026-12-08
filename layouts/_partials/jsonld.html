@@ -1,0 +1,20 @@
+{{- $me := hugo.Data.authors.me -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#pessoa" site.Home.Permalink)
+  "name" $me.name.display
+  "url" site.Home.Permalink
+  "jobTitle" "Professor Universitário"
+  "description" $me.role
+  "email" (printf "mailto:%s" site.Params.email)
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Natal" "addressRegion" "RN" "addressCountry" "BR")
+  "knowsAbout" $me.interests
+  "worksFor" (dict "@type" "CollegeOrUniversity" "name" (index $me.affiliations 0).name "url" (index $me.affiliations 0).url)
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Universidade Federal do Rio Grande do Norte")
+  "hasCredential" (dict "@type" "EducationalOccupationalCredential" "name" "CFP® — Certified Financial Planner")
+-}}
+{{- $graph := slice $person (dict "@type" "WebSite" "@id" (printf "%s#site" site.Home.Permalink) "url" site.Home.Permalink "name" site.Title "inLanguage" "pt-BR" "publisher" (dict "@id" (printf "%s#pessoa" site.Home.Permalink))) -}}
+{{- if and .IsPage (eq .Section "blog") }}
+  {{- $graph = $graph | append (dict "@type" "BlogPosting" "headline" .Title "description" (.Params.summary | default .Summary | plainify) "datePublished" (.Date.Format "2006-01-02") "inLanguage" "pt-BR" "url" .Permalink "author" (dict "@id" (printf "%s#pessoa" site.Home.Permalink))) }}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

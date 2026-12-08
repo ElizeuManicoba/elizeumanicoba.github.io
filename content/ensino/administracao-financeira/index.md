@@ -1,6 +1,5 @@
 ---
 title: Administração Financeira
-type: teaching
 summary: 'Decisões de investimento, financiamento e liquidez dentro da empresa.'
 authors: [me]
 tags: [Ensino, Administração Financeira]

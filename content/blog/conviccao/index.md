@@ -1,7 +1,6 @@
 ---
 title: Convicção
 date: 2026-10-09
-type: blog
 summary: 'Os benefícios absurdos de agir conforme aquilo em que você acredita.'
 tags: [Geral, Tradução]
 categories: [Geral]

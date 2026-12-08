@@ -1,6 +1,5 @@
 ---
 title: Estatística
-type: teaching
 summary: 'Fundamentos de estatística descritiva, probabilidade e inferência aplicados a problemas reais.'
 authors: [me]
 tags: [Ensino, Estatística]

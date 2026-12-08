@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div data-pagefind-body>
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap split">
+    <div class="split__label"><h2>Experimentos</h2><span class="count">4 visualizações</span></div>
+    <div>
+      {{ partial "lab-list.html" . }}
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </div>
+</section>
+</div>
+{{ end }}
+{{ define "scripts" }}{{ partial "lab-scripts.html" . }}{{ end }}
